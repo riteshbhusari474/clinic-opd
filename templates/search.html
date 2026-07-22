@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Search Patient{% endblock %}
+{% block content %}
+<h1 class="page-title">Search patient</h1>
+<form method="post">
+  <div class="field-row"><label>Mobile Number</label><input name="mobile" required></div>
+  <div class="btn-row">
+    <button type="submit" class="btn-primary">Search</button>
+    <a class="btn" href="{{ url_for('patient_search') }}">New Search</a>
+    <a class="btn" href="{{ url_for('dashboard') }}">Main Menu</a>
+  </div>
+</form>
+
+{% if results is not none %}
+  <div class="card" style="margin-top:20px;">
+    {% if results %}
+      <table class="report-table">
+        <tr><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th></th></tr>
+        {% for p in results %}
+        <tr>
+          <td>{{ p.name }}</td><td>{{ p.mobile }}</td><td>{{ p.age or '-' }}</td><td>{{ p.gender or '-' }}</td>
+          <td>
+            <a class="link" href="{{ url_for('patient_history', patient_id=p.id) }}">History</a>
+            &nbsp;|&nbsp;
+            <a class="link" href="{{ url_for('patient_new', mobile=p.mobile) }}">New Visit</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No patient found with that mobile number.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Patient History{% endblock %}
+{% block widecontainer %} wide{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ patient.name }} — visit history</h1>
+<p style="margin-top:-14px;color:#555;font-size:13px;">
+  Mobile: {{ patient.mobile or '-' }} · Age: {{ patient.age or '-' }} · Gender: {{ patient.gender or '-' }}
+</p>
+
+{% if patient.visits %}
+<table class="report-table">
+  <tr><th>Date</th><th>Diagnosis</th><th>Fees</th><th>Mode</th><th></th></tr>
+  {% for v in patient.visits %}
+  <tr>
+    <td>{{ v.date.strftime('%d-%m-%Y') }}</td>
+    <td>{{ v.diagnoses|map(attribute='text')|join(', ') or '-' }}</td>
+    <td>{{ "%.2f"|format(v.fees or 0) }}</td>
+    <td>{{ v.payment_mode }}</td>
+    <td><a class="link" href="{{ url_for('visit_actions', visit_id=v.id) }}">Print / Actions</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No visits recorded yet.</p>
+{% endif %}
+
+<div class="btn-row">
+  <a class="btn btn-primary" href="{{ url_for('patient_new', mobile=patient.mobile) }}">New Visit</a>
+  <a class="btn" href="{{ url_for('dashboard') }}">Main Menu</a>
+</div>
+{% endblock %}

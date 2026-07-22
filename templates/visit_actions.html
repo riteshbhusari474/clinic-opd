@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Visit Saved{% endblock %}
+{% block content %}
+<h1 class="page-title">Visit saved — {{ patient.name }}</h1>
+<div class="card">
+  <p><strong>Date:</strong> {{ visit.date.strftime('%d-%m-%Y') }}</p>
+  <p><strong>Mobile:</strong> {{ patient.mobile }}</p>
+  <p><strong>Fees:</strong> Rs. {{ "%.2f"|format(visit.fees or 0) }} ({{ visit.payment_mode }})</p>
+</div>
+<div class="btn-row">
+  <a class="btn" href="{{ url_for('visit_doc_print', visit_id=visit.id, doc_type='prescription') }}" target="_blank">Prescription</a>
+  <a class="btn" href="{{ url_for('visit_doc_print', visit_id=visit.id, doc_type='receipt') }}" target="_blank">Receipt</a>
+  <a class="btn" href="{{ url_for('visit_doc_print', visit_id=visit.id, doc_type='doctor_report') }}" target="_blank">Doctor Report</a>
+  <a class="btn" href="{{ url_for('visit_doc_print', visit_id=visit.id, doc_type='certificate') }}" target="_blank">Medical Certificate</a>
+</div>
+
+<div class="btn-row">
+  <a class="btn btn-primary" href="{{ url_for('patient_new') }}">New Patient</a>
+  <a class="btn" href="{{ url_for('patient_history', patient_id=patient.id) }}">Patient History</a>
+  <a class="btn" href="{{ url_for('dashboard') }}">Main Menu</a>
+</div>
+{% endblock %}

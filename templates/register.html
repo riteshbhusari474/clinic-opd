@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Doctor Registration{% endblock %}
+{% block content %}
+<h1 class="page-title">Doctor registration (first-time setup)</h1>
+<form method="post">
+  <div class="field-row"><label>Doctor Name</label><input name="name" placeholder="Enter Doctor Name" required></div>
+  <div class="field-row"><label>Clinic Name</label><input name="clinic_name" placeholder="Enter Clinic Name"></div>
+  <div class="field-row"><label>Mobile Number</label><input name="mobile" placeholder="Enter Mobile Number"></div>
+  <div class="field-row"><label>Clinic Address</label><input name="address" placeholder="Enter Clinic Address"></div>
+  <div class="field-row"><label>Qualification</label><input name="qualification" placeholder="BHMS / MBBS / BAMS"></div>
+  <div class="field-row"><label>Specialization</label><input name="specialization" placeholder="Homeopathy Specialist"></div>
+  <div class="field-row"><label>Username</label><input name="username" placeholder="Enter Username" required></div>
+  <div class="field-row"><label>Password</label><input type="password" name="password" placeholder="Enter Password" required></div>
+  <div class="btn-row">
+    <button type="submit" class="btn-primary">Save</button>
+  </div>
+</form>
+{% endblock %}

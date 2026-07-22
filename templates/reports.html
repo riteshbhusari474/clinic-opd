@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block widecontainer %} wide{% endblock %}
+{% block content %}
+<h1 class="page-title">Reports</h1>
+<form method="post">
+  <div class="field-row"><label>From Date</label><input type="date" name="from_date" value="{{ from_date.isoformat() if from_date else '' }}"></div>
+  <div class="field-row"><label>To Date</label><input type="date" name="to_date" value="{{ to_date.isoformat() if to_date else '' }}"></div>
+  <div class="btn-row">
+    <button type="submit" class="btn-primary">Show Report</button>
+  </div>
+</form>
+
+{% if visits is not none %}
+<div class="card" style="margin-top:20px;">
+  {% if visits %}
+  <table class="report-table">
+    <tr><th>Date</th><th>Patient</th><th>Mobile</th><th>Fees</th><th>Mode</th></tr>
+    {% for v in visits %}
+    <tr>
+      <td>{{ v.date.strftime('%d-%m-%Y') }}</td>
+      <td>{{ v.patient.name }}</td>
+      <td>{{ v.patient.mobile or '-' }}</td>
+      <td>{{ "%.2f"|format(v.fees or 0) }}</td>
+      <td>{{ v.payment_mode }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p style="margin-top:10px;"><strong>Total patients:</strong> {{ visits|length }}
+     &nbsp;|&nbsp; <strong>Total fees:</strong> Rs. {{ "%.2f"|format(visits|sum(attribute='fees') or 0) }}</p>
+  {% else %}
+  <p>No visits found in this range.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="btn-row">
+  <a class="btn" href="{{ url_for('reports_print', from_date=from_date, to_date=to_date) }}" target="_blank">Print Report</a>
+  <a class="btn" href="{{ url_for('reports_pdf', from_date=from_date, to_date=to_date, download=1) }}">Download PDF</a>
+  <a class="btn" href="{{ url_for('dashboard') }}">Main Menu</a>
+</div>
+{% endblock %}

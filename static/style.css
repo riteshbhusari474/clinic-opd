@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #ECE9DD;
+  font-family: -apple-system, Segoe UI, Arial, sans-serif;
+  color: #222;
+}
+.titlebar {
+  background: #1b1f22;
+  color: #eee;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.container.wide { max-width: 980px; }
+h1.page-title {
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.field-row label { font-weight: 600; font-size: 14px; }
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #333;
+  background: #fff;
+  font-size: 14px;
+  border-radius: 2px;
+  font-family: inherit;
+}
+textarea { resize: vertical; }
+button, .btn {
+  padding: 9px 18px;
+  border: 1px solid #333;
+  background: #f2efe3;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: #222;
+  display: inline-block;
+}
+button:hover, .btn:hover { background: #e2ded0; }
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.btn-primary { background: #16232E; color: #fff; border-color: #16232E; }
+.btn-primary:hover { background: #26374a; }
+.flash {
+  background: #fce9e7;
+  border: 1px solid #e2a49c;
+  color: #7a2b22;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #d8d4c4;
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.dyn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.dyn-row input { flex: 1; }
+.small-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+table.report-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.report-table th, table.report-table td {
+  border-bottom: 1px solid #d8d4c4;
+  padding: 6px 8px;
+  text-align: left;
+}
+.stat-grid { display: flex; gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: #fff;
+  border: 1px solid #d8d4c4;
+  border-radius: 6px;
+  padding: 14px 20px;
+}
+.stat-card .num { font-size: 24px; font-weight: 600; }
+.stat-card .label { font-size: 12px; color: #666; }
+a.link { color: #0E7C7B; }

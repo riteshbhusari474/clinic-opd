@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h1 class="page-title">Doctor login</h1>
+<form method="post">
+  <div class="field-row"><label>Username</label><input name="username" placeholder="Enter Username" required></div>
+  <div class="field-row"><label>Password</label><input type="password" name="password" placeholder="Enter Password" required></div>
+  <div class="btn-row">
+    <button type="submit" class="btn-primary">Login</button>
+  </div>
+</form>
+<p style="margin-top:16px;font-size:13px;">
+  New doctor? <a class="link" href="{{ url_for('register') }}">Register an account</a>
+</p>
+<!-- <p style="font-size:13px;color:#666;">
+  Forgot your password? Run <code>python reset_password.py</code> from the project folder.
+</p> -->
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Main Menu{% endblock %}
+{% block content %}
+<h1 class="page-title">Main menu — Dr. {{ doctor.name }} ({{ doctor.clinic_name }})</h1>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="num">{{ total_patients }}</div><div class="label">Total patients</div></div>
+  <div class="stat-card"><div class="num">{{ today_visits }}</div><div class="label">Today's visits</div></div>
+</div>
+
+<div class="btn-row">
+  <a class="btn btn-primary" href="{{ url_for('patient_new') }}">New Patient</a>
+  <a class="btn" href="{{ url_for('patient_search') }}">Search Patient</a>
+  <a class="btn" href="{{ url_for('reports') }}">Reports</a>
+  <a class="btn" href="{{ url_for('logout') }}">Logout</a>
+</div>
+{% endblock %}
